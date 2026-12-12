@@ -1,57 +1,47 @@
-# Your workspace
+<p align="center">
+  <img alt="Margin" src="template.svg" width="480">
+</p>
 
-This folder is your agent's home: everything it knows, everything it builds,
-and the machinery that keeps it running.
+# Margin
 
-## Creations
+<p align="center">
+  <a href="https://studio.imbue.com/open?git_url=https://github.com/roseshannon/margin"><img alt="Open in Imbue Studio" height="64" src="https://img.shields.io/badge/Open%20in%20Imbue%20Studio-D8D1C0?style=for-the-badge"></a>
+</p>
 
-Broadly, in Imbue Studio you make "creations". These can be "code" (apps, skills, and
-the services behind them) or "data" (documents, images, notes).
+Didn't work? Create a Studio workspace and paste this to your agent:
+` /use-template https://github.com/roseshannon/margin`
 
-Imbue Studio makes this easier by defining some conventions for the common things
-you'll want to make:
+## Why you care
 
-1. an "app" - something you can open as a tab and interact with
-2. a "skill" - teaches your agent how to do work you care about. A skill that
-   is automatically run on a schedule is called an "automation": a routine
-   (see `routines/` and the Routines app; the weekly Caretaker is the
-   built-in example)
-3. some "data" - documents, images, notes, or data created by your apps and
-   skills
-4. some "customizations" - changes to any of the above. Everything in Imbue Studio
-   can be modified by you!
+Freelancing means remembering to start a timer, keeping each client's rate and hour cap straight, and turning a month of hours into an invoice and an email on the first of the month. Margin keeps all of that in one window, so a month of tracked time becomes a correct invoice in a couple of clicks.
 
-## What's here
+## How to use it
 
-- `apps/` - Everything you can open as a tab: the built-in apps (chat, the
-  terminal, Files, the browser, System Monitor) and the apps your agent builds for you. (A shortcut
-  to `system/apps/`.)
-- `skills/` - Everything your agent knows how to do: the built-in skills and
-  the ones it has learned for you. (A shortcut to `.agents/skills/`.)
-- `routines/` - Everything that runs on a schedule, one file each; the
-  Routines app shows them. (A shortcut to `system/routines/`.)
-- `data/` - Your workspace's data: documents and project folders, files
-  you've uploaded, your agent's memories, and each app's stored data.
-- `docs/` - Guides to this workspace: what it is, how it works, and a history
-  of where it came from.
-- `system/` - The machinery that runs the workspace: the apps themselves,
-  background services, scripts, and configuration. You can look around (every
-  folder has a README), and your agent maintains it for you.
+Open **Margin** from the workspace. Then:
 
-A few housekeeping files live alongside them:
+1. **Settings** -- enter the name you go by, your legal business name, address, how clients can pay you (bank transfer, Zelle, PayPal, Venmo, card link, check), currency, payment terms, sales tax, late fee, and the subject and sign-off of invoice emails. These appear on every invoice.
+2. **Clients** -- add each client with their billing address, the people who receive invoices and who is copied, and running notes.
+3. **Contracts** -- add a contract per client: hourly or fixed rate, weekly hour cap, start and end dates, and any signed documents. Or describe it in plain words (*"Acme Co, design work at $120 an hour, up to 20 hours a week, starting next Monday, invoices to Jordan and copy AP"*) and press **Fill in for me** to have Claude fill the form.
+4. **Track time** -- start the timer on a contract when you begin and stop it when you finish, or add and edit entries by hand. The week view shows hours against each contract's cap.
+5. **Invoices** -- each month, generate invoices from the tracked hours (one per contract), adjust lines if needed, then print or save it as a PDF and open the ready-made email in your mail app (or copy it). **Rebuild from hours** refreshes an invoice after you fix an entry.
 
-- `README.md` - This file.
-- `AGENTS.md` - The standing instructions your agent follows. `CLAUDE.md`
-  loads it and adds a few Claude-only notes.
-- `CHANGELOG.md` and `UNABRIDGED_CHANGELOG.md` - What each release of the
-  workspace changed, in summary and in full.
-- `pyproject.toml` and `uv.lock` - The Python project definition; the tooling
-  requires them at the top level.
+**Optional: Mac menu bar timer.** Install [SwiftBar](https://swiftbar.app) (or xbar) on your Mac, copy `system/apps/freelance/menubar/freelance.5s.sh` into its plugin folder, and ask your agent to turn the menu bar timer on. It sets `FREELANCE_MENUBAR_FOLDER` to `/Users/<your-mac-username>/FreelanceTimer` and asks you to allow the workspace to read and write that folder on your Mac. The menu bar then shows the running timer and starts or stops it while Imbue Studio is open.
 
-## Where things are kept safe
+## Ideas for making it yours
 
-The workspace is a git repository: code and configuration changes are
-committed as your agent works. Everything under `data/` is deliberately kept
-out of git (it can be large, personal, or both) and is protected by the
-workspace's continuous encrypted backup instead, along with the rest of the
-workspace. See `docs/` for details.
+- Add currencies beyond USD, EUR, GBP and CAD to Settings.
+- Change the "Fill in for me" model in `contract_draft.py`, or teach it your usual contract terms.
+- Send invoice emails straight from the app through your mail account, with the PDF attached.
+- Add a yearly summary page of income per client for tax time.
+- Start the timer from your phone by opening Margin through a sharing link.
+
+## What this is
+
+This repository is a published **Imbue Studio template**: a clean, bootable
+snapshot of what an agent built, ready to adapt into your own. It is NOT the
+generic workspace template -- it is this specific project.
+
+[`template.md`](template.md) is the full manifest -- what it is, how it
+works, what it needs to run, and what to adapt -- with the
+machine-readable half (recipe, requirements, and the environment it needs
+installed) in [`template.toml`](template.toml).
