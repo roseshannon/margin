@@ -1,0 +1,48 @@
+name = "freelance"
+display_name = "Margin"
+icon = "icon.svg"
+priority = "user"
+program = "freelance"
+# The shell stops the app once no window shows it (a minute after the last one
+# closes) and starts it again on the next request; false keeps it running for
+# the life of the workspace. Set false if the app does work between requests
+# (a background thread, a poller, a scheduled refresh, a subscription to an
+# outside service, a job that outlives the window): a stop loses that work.
+stop_when_no_windows = true
+
+# The sidecar that keeps the Mac menu bar timer in step with the app's timer (freelance.menubar_sync), run as
+# the program freelance-menubar.
+version = "0.1.0"
+verified_template = "minds-v0.12.0"
+[[services]]
+role = "menubar"
+command = "python"
+args = ["-m", "freelance.menubar_sync"]
+
+# How update-app boots a throwaway preview of this app: on a free port, over a
+# scratch copy of its data (see .agents/skills/update-app/scripts/preview_app.py).
+[preview]
+env = {FREELANCE_PORT = "{port:main}", FREELANCE_HOST = "{host}", FREELANCE_DATA_DIR = "{copy:data}"}
+copies = {data = "data/.apps/freelance"}
+
+# What whoever installs this app needs to know (written for publishing).
+
+[[permissions]]
+scope = "file-sharing"
+permission = "minds-file-server-write"
+note = "Optional, only for the Mac menu bar timer: read and write access to the ~/FreelanceTimer folder on the Mac (a file-sharing request for that path with WRITE access), where the menu bar plugin and the app exchange the timer's status and clicks."
+
+[llm]
+method = "keyless"
+note = "Fills in the new-contract form from a plain-words description of the contract, with one claude -p call (Claude Haiku) on the workspace's Claude sign-in."
+
+[environment]
+apt = ["libpango-1.0-0", "libpangoft2-1.0-0"]
+
+[[adaptation]]
+summary = "The Mac menu bar timer is optional and off until it is set up: it needs a Mac running SwiftBar or xbar, the plugin in this app's menubar/ folder, the folder's path on the Mac, and file-sharing access to that folder."
+resolution = "Ask whether they want a menu bar timer on their Mac. If so: have them copy menubar/freelance.5s.sh into their SwiftBar or xbar plugin folder and make it executable, request WRITE file-sharing access to ~/FreelanceTimer on their Mac, then write {\"folder\": \"/Users/<their user>/FreelanceTimer\"} to menubar.json in the app's data directory (data/.apps/freelance/). The freelance-menubar program picks it up within a minute."
+
+[[adaptation]]
+summary = "Invoices are drafted with an email beside them, but the app sends nothing itself: the user sends each one from their own mail (or asks their assistant to) and marks it sent."
+resolution = "Tell the user to fill in Settings (their business details, address, payment methods and invoice day) before the first invoice; nothing personal ships with the app."
